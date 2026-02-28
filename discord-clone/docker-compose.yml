@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: mysql://root:rootpassword@db:3306/discord_clone
+      # Clerk: get these from https://dashboard.clerk.com → your app → API Keys
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_YWJzb2x1dGUtd29ybS0xMC5jbGVyay5hY2NvdW50cy5kZXYk
+      CLERK_SECRET_KEY: ••••••••••••••••••••••••••••••••••••••••••••••••••
+
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    depends_on:
+      - db
+  db:
+    image: mysql:8.0
+    restart: always
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: discord_clone

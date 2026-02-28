@@ -1,0 +1,78 @@
+# Test Plan for Project HAM
+
+## User Authentication and Profile Management
+| Test Case ID | Description                                                                 | Expected Result                                                   | Component Being Tested                | Type of Test             | Contributor |
+|--------------|-----------------------------------------------------------------------------|-------------------------------------------------------------------|---------------------------------------|---------------------------|-------------|
+| 1.1          | Verify users can sign up with a valid email and password.                   | Account created successfully; user redirected to the login page.  | Clerk Authentication Service (Auth)   | API Unit Test            |             |
+| 1.2          | Verify users can log in with valid credentials.                             | User logs in successfully and is directed to the homepage.        | Clerk Authentication Service (Auth)   | API Unit Test            |             |
+| 1.3          | Verify users can log out from their account.                                | User is logged out and redirected to the login page.              | Clerk Authentication Service (Auth)   | API Unit Test            |             |
+| 1.4          | Verify user status updates in real-time (online, offline).                  | Status changes accurately when a user logs in or out.             | Frontend (Socket.io Client)           | Frontend Integration Test |             |
+| 1.5          | Verify unique usernames are enforced.                                       | Unique username error if username already exists.                 | Backend (Next.js API Routes)          | API Unit Test            |             |
+| 1.6          | Verify error message for invalid login credentials.                         | Error message displayed for invalid email/password.               | Clerk Authentication Service (Auth)   | API Unit Test            |             |
+| 1.7          | Verify session expiration handling for inactive users.                      | User redirected to login page upon session expiration.            | Clerk Authentication Service (Auth)   | API Unit Test            |             |
+| 1.8          | Verify users can upload and update a profile image/icon.                    | Profile image upload succeeds and displays correctly in UI.       | Frontend (Next.js Pages)              | UI Integration Test      |             |
+| 1.9          | Verify usernames are displayed consistently across servers and channels.    | Username displayed correctly across all sections.                | Frontend (Next.js Pages)              | UI Integration Test      |             |
+| 1.10         | Verify profile image displays with messages sent.                           | Profile image displays next to messages in channels.              | Frontend (Next.js Pages)              | UI Integration Test      |             |
+
+## Friends and Messaging Setup
+| Test Case ID | Description                                                             | Expected Result                                                         | Component Being Tested                | Type of Test             | Contributor |
+|--------------|-------------------------------------------------------------------------|-------------------------------------------------------------------------|---------------------------------------|--------------------------|-------------|
+| 2.1          | Verify users can send and accept friend requests.                       | Friend request sent and accepted successfully.                          | Backend (Next.js API Routes, Prisma ORM) | API Unit Test            |             |
+| 2.2          | Verify users can remove friends from their list.                        | Friend removed from friend list.                                        | Backend (Next.js API Routes, Prisma ORM) | API Unit Test            |             |
+| 2.3          | Verify users receive notifications for friend requests.                 | Friend request notification displayed for user.                         | Frontend (Socket.io Client)           | UI Integration Test      |             |
+| 2.4          | Verify users can search for friends by username.                        | Search results display matching friends in the user interface.          | Backend (Next.js API Routes)          | API Unit Test            |             |
+| 2.5          | Verify private message channel opens when a friend request is accepted. | Private message channel created upon friend acceptance.                 | Backend (Next.js API Routes, Socket.io Server) | API Integration Test |             |
+| 2.6          | Verify notifications for new private messages from friends.             | Notification displayed when a new private message is received.          | Frontend (Socket.io Client)           | UI Integration Test      |             |
+| 2.7          | Verify the friend list displays usernames and profile images correctly. | Friend list aligned correctly with username and profile images.         | Frontend (Next.js Pages)              | UI Integration Test      |             |
+| 2.8          | Verify that private message channels are removed when a friend is removed. | Private channel removed upon friend removal.                        | Backend (Next.js API Routes, Prisma ORM) | API Unit Test            |             |
+
+## Messaging and Interaction Features
+| Test Case ID | Description                                                                  | Expected Result                                                   | Component Being Tested                     | Type of Test              | Contributor |
+|--------------|------------------------------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------------|---------------------------|-------------|
+| 3.1          | Verify users can send messages in channels and private chats.                | Messages are delivered and displayed in real-time.                | Backend (Socket.io Server)                | API Unit Test             |             |
+| 3.2          | Verify that users can receive messages in real-time.                         | Messages received without delay.                                  | Frontend (Socket.io Client)               | UI Integration Test       |             |
+| 3.3          | Verify users can edit messages they have sent.                               | Message updates with an “edited” label.                           | Backend (Socket.io Server)                | API Unit Test             |             |
+| 3.4          | Verify users can delete messages they have sent.                             | Message is removed from the channel.                              | Backend (Socket.io Server)                | API Unit Test             |             |
+| 3.5          | Verify users can add and remove reactions to messages.                       | Reaction added/removed and displayed under the message.           | Backend (Socket.io Server)                | API Unit Test             |             |
+| 3.6          | Verify users can send images and file attachments as messages.               | Image and attachments appear as clickable items in the chat.      | Frontend (Next.js Pages)                  | UI Integration Test       |             |
+| 3.7          | Verify validation for message content, length, and attachment size.          | Error displayed for empty messages, or if content exceeds limits. | Backend (Socket.io Server)                | API Unit Test             |             |
+|              | - Text content limit: 9999 characters                                        | Error shown for messages exceeding character limit.               | Backend (Socket.io Server)                | API Unit Test             |             |
+|              | - Image file size limit: 10 MB                                               | Error shown for images exceeding 10 MB.                           | Backend (Socket.io Server)                | API Unit Test             |             |
+| 3.8          | Verify error message when deleting an already deleted message.               | Error message shown indicating message was already deleted.       | Backend (Socket.io Server)                | API Unit Test             |             |
+
+## Server and Channel Management
+### Server Management
+| Test Case ID | Description                                                                    | Expected Result                                                   | Component Being Tested                    | Type of Test              | Contributor |
+|--------------|--------------------------------------------------------------------------------|-------------------------------------------------------------------|-------------------------------------------|---------------------------|-------------|
+| 4.1          | Verify users can create and delete a new server.                               | Server created and listed; removed if deleted by the owner.       | Backend (Next.js API Routes, Prisma ORM) | API Unit Test             |             |
+| 4.2          | Verify users can invite friends to join their server.                          | Invitation sent and accepted; user joins the server.              | Backend (Next.js API Routes, Socket.io Server) | API Integration Test |             |
+| 4.3          | Verify users cannot join a private server without an invite.                   | Access denied for non-invited users.                              | Backend (Next.js API Routes)              | Security Test             |             |
+| 4.4          | Verify that server owners can revoke invite links.                             | Invite link is invalidated successfully.                          | Backend (Next.js API Routes)              | Security Test             |             |
+| 4.5          | Verify server owner can transfer server ownership to another member.           | Ownership transferred and displayed correctly.                    | Backend (Next.js API Routes)              | API Unit Test             |             |
+
+### Channel Management
+| Test Case ID | Description                                                              | Expected Result                                                | Component Being Tested                    | Type of Test              | Contributor |
+|--------------|--------------------------------------------------------------------------|----------------------------------------------------------------|-------------------------------------------|---------------------------|-------------|
+| 5.1          | Verify server owners can create new channels within their server.       | Channel appears in the server’s list.                          | Backend (Next.js API Routes, Prisma ORM)  | API Unit Test             |             |
+| 5.2          | Verify server owners can invite users to channels.                      | User joins specified channel upon accepting invitation.        | Backend (Next.js API Routes, Socket.io Server) | API Integration Test |             |
+| 5.3          | Verify server owners can remove users from a channel.                   | Member removed from the specified channel.                     | Backend (Next.js API Routes)              | API Unit Test             |             |
+| 5.4          | Verify users can enable/disable notifications for specific channels.    | Notification settings saved and displayed correctly.           | Frontend (Next.js Pages)                  | UI Integration Test       |             |
+| 5.5          | Verify channel name can be changed and updated in the server list.      | Updated channel name appears as expected.                      | Frontend (Next.js Pages)                  | UI Integration Test       |             |
+
+## Non-Functional and System Requirements
+### Non-Functional Requirements
+| Test Case ID | Description                                                                               | Expected Result                                                         | Component Being Tested                    | Type of Test              | Contributor |
+|--------------|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|-------------------------------------------|---------------------------|-------------|
+| 6.1          | Verify application functions in Chrome, Safari, Firefox, Opera, and Edge.                 | Application fully functional in each browser.                           | Frontend (Next.js Pages)                  | Compatibility Test        |             |
+| 6.2          | Verify response time for messages does not exceed 5 seconds.                              | Messages appear within specified delay.                                 | Backend (Socket.io Server)                | Performance Test          |             |
+| 6.3          | Verify all data transmission uses HTTPS.                                                  | Secure connection (HTTPS) enforced for all communications.              | Backend (Next.js API Routes)              | Security Test             |             |
+| 6.4          | Verify application supports up to 10 concurrent users without performance degradation.    | No crashes or performance loss with 10 active users.                    | Backend (Socket.io Server)                | Load Test                 |             |
+
+### System Requirements
+| Test Case ID | Description                                                                               | Expected Result                                                         | Component Being Tested                    | Type of Test              | Contributor |
+|--------------|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|-------------------------------------------|---------------------------|-------------|
+| 7.1          | Verify avatars load correctly and maintain quality on different devices.                  | Avatars maintain quality across device resolutions.                     | Frontend (Next.js Pages)                  | UI Responsiveness Test    |             |
+| 7.2          | Verify anti-spam functionality prevents excessive messaging.                              | Anti-spam warning displayed and messages temporarily blocked.           | Backend (Socket.io Server)                | Security Test             |             |
+| 7.3          | Verify regular backup of data for recovery after failure.                                 | Data backup and recovery confirmed.                                     | Backend (Prisma ORM, MySQL Database)      | Reliability Test          |             |
+| 7.4          | Verify user settings persist across different devices.                                    | User settings remain consistent across all logged-in devices.           | Backend (Next.js API Routes, Prisma ORM)  | Compatibility Test        |             |
+| 7.5          | Verify database integrity after adding or removing friends and messages.                  | No orphan records or data inconsistencies in database.                  | Backend (Prisma ORM, MySQL Database)      | Data Integrity Test       |             |
