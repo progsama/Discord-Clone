@@ -1,6 +1,8 @@
 # Discord Clone Project
 The Discord Clone Project HAM is a project meant for online social networking platform that supports users to build and manage communities, connect with each other, and make new friends all through our platform and its user-friendly design thats meant for engaging conversations and seamless interactions.
 
+**[▶ Watch the project video](project.mp4)** — *Click to open and play on GitHub*
+
 ## User Requirements
 The Discord Clone Project provides an online social networking platform that enables users to create and manage their accounts, change usernames, profile icons, and passwords as needed. Once the account is created, you can send friend request for other users, then you will be all set for a enjoyable conversation through direct messaging. 
 
